@@ -1,0 +1,30 @@
+[project]
+name = "hermes-plugin-gateway-headers"
+version = "0.2.5"
+description = "Hermes plugin adding the routing-v3 headers to gateway-bound LLM requests."
+license = "Apache-2.0"
+requires-python = ">=3.12"
+
+[project.urls]
+Homepage = "https://github.com/Purple-Girafa/hermes-gateway-headers"
+Repository = "https://github.com/Purple-Girafa/hermes-gateway-headers"
+
+# Test extras: the unit tests need pytest; tests/test_properties.py also needs
+# hypothesis. CI installs these directly (see .gitlab-ci.yml); install them
+# with: uv pip install -e '.[test]'
+[project.optional-dependencies]
+test = ["pytest", "hypothesis"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv", ".venv314"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "S", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

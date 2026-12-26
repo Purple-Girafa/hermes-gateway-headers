@@ -1,0 +1,13 @@
+name: hermes-plugin-gateway-headers
+version: 0.2.5
+description: "Adds the routing-v3 turn, platform, session, tool-failure and previous-halt headers to LLM requests bound for the configured gateway host. No prompt text, tool arguments or tool output is ever sent."
+author: Purple Girafa
+license: Apache-2.0
+manifest_version: 2
+requires_hermes: ">=0.21.6"
+provides_middleware:
+  - llm_request
+provides_hooks:
+  - post_tool_call
+# Configuration is the required HERMES_GATEWAY_HOST environment variable only;
+# there is no config_schema entry because nothing else is read.
